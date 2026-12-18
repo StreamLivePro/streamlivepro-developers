@@ -1,0 +1,16 @@
+{
+  "name": "streamlivepro",
+  "version": "0.1.0",
+  "description": "Official JavaScript client and command line tool for the StreamLive Pro API: Shorts with captions, posting and scheduling to many networks, live streaming to many destinations.",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "bin": { "streamlivepro": "bin/streamlivepro.js" },
+  "files": ["index.js", "index.d.ts", "bin/", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "keywords": ["streamlivepro", "shorts", "social-media", "scheduling", "multistreaming", "live-streaming", "video", "api", "cli", "mcp"],
+  "homepage": "https://streamlivepro.io/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/streamlivepro/streamlivepro-developers.git", "directory": "sdk/js" },
+  "bugs": { "url": "https://github.com/streamlivepro/streamlivepro-developers/issues" },
+  "license": "MIT"
+}

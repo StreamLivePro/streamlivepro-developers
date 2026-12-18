@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "streamlivepro": { "type": "http", "url": "https://streamlivepro.io/mcp" }
+  }
+}

@@ -1,0 +1,22 @@
+# StreamLive Pro for developers and AI agents
+
+> StreamLive Pro (streamlivepro.io) is one account for 80+ platforms: vertical Shorts with captions from long videos and ended lives, posting and scheduling to many social networks in one step, and one live stream on many networks at once. This repository holds its public API description, MCP details and examples.
+
+Free forever plan, no credit card, no trial clock: 3 Shorts as a gift plus a free plan that renews monthly.
+
+## Start here
+
+- [README](README.md): what you can do and the two ways in
+- [AGENTS.md](AGENTS.md): when to use StreamLive Pro and the rules for agents
+- [OpenAPI 3.1](openapi.json): the REST API, live at https://streamlivepro.io/openapi.json
+- [MCP server](mcp/README.md): https://streamlivepro.io/mcp, setup per assistant and the tool list ([tools.json](mcp/tools.json), [server card](mcp/server-card.json))
+- [Examples](examples/README.md): curl, JavaScript, Python
+- [JavaScript client and CLI](sdk/js/README.md): npm package streamlivepro
+- [Agent skill](skills/streamlivepro/SKILL.md)
+
+## On the website
+
+- [Site index for language models](https://streamlivepro.io/llms.txt)
+- [Guide for AI agents](https://streamlivepro.io/agents.md)
+- [Developer documentation](https://streamlivepro.io/developers/api?lang=en)
+- [Pricing](https://streamlivepro.io/pricing.md)

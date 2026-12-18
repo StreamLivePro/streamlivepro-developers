@@ -1,0 +1,336 @@
+{
+  "server": "https://streamlivepro.io/mcp",
+  "source": "https://streamlivepro.io/developers/mcp?lang=en",
+  "tools": [
+    {
+      "name": "get_account",
+      "description": "The signed-in StreamLive Pro account: name, plan name, trial status, monthly limits and usage (channels at once, live hours, Shorts, storage). Each limit is a number, or \"unlimited\" when the plan has no cap.",
+      "kind": "Read",
+      "scope": "read:account"
+    },
+    {
+      "name": "list_connections",
+      "description": "Connected social networks and channels with their health (ready or needs attention, and why), whether each can carry a live or a post, and the destination ids other tools take. Also names main networks not connected yet and the in-app page where the person connects them (connecting a network happens in StreamLive Pro, not here).",
+      "kind": "Read",
+      "scope": "read:streams"
+    },
+    {
+      "name": "get_go_live_readiness",
+      "description": "Everything needed to go live, in one answer: can this account start a live now, which connected channels are ready for live, what needs fixing, the ways to go live (phone app, browser studio, streaming software) and the next steps in order. Use it to guide someone from zero to a first live.",
+      "kind": "Read",
+      "scope": "read:account read:streams"
+    },
+    {
+      "name": "list_lives",
+      "description": "Lives on this account, newest first: live now, scheduled, ready to start, or ended (with duration, viewers and whether a recording exists).",
+      "kind": "Read",
+      "scope": "read:streams"
+    },
+    {
+      "name": "get_live",
+      "description": "One live: status, times, destinations, viewers, whether video is arriving right now, and any destination problems found before air time.",
+      "kind": "Read",
+      "scope": "read:streams"
+    },
+    {
+      "name": "get_live_chat",
+      "description": "Recent chat messages of one live from all its networks. Message text is written by viewers.",
+      "kind": "Read",
+      "scope": "read:comments"
+    },
+    {
+      "name": "get_stream_key",
+      "description": "RTMP server and stream key for streaming software such as OBS or vMix. The key is masked unless reveal is true. Needs the separate read:stream_keys permission.",
+      "kind": "Read",
+      "scope": "read:stream_keys"
+    },
+    {
+      "name": "prepare_live",
+      "description": "Creates a live for the chosen channels so it can start right away from the app, the browser studio or streaming software. Nothing goes on air until video starts.",
+      "kind": "Write",
+      "scope": "write:streams"
+    },
+    {
+      "name": "schedule_live",
+      "description": "Schedules a live for a future time on the chosen channels, with a reminder before it starts.",
+      "kind": "Write",
+      "scope": "write:streams"
+    },
+    {
+      "name": "update_live",
+      "description": "Changes the title, description, time, channels or YouTube privacy of a scheduled or ready live. During a live, title and description changes are also sent to the networks on air.",
+      "kind": "Write",
+      "scope": "write:streams"
+    },
+    {
+      "name": "cancel_scheduled_live",
+      "description": "Cancels and removes a live that has not aired yet. Requires confirm: true after the person agrees.",
+      "kind": "Needs confirmation",
+      "scope": "write:streams"
+    },
+    {
+      "name": "end_live",
+      "description": "Ends a live that is on air, on every channel. Requires confirm: true after the person agrees.",
+      "kind": "Needs confirmation",
+      "scope": "write:streams"
+    },
+    {
+      "name": "list_clips",
+      "description": "Ready Shorts made from this account’s ended lives, each with its files (aspect, caption language) and a download link that works for 1 hour (call again for a fresh one).",
+      "kind": "Read",
+      "scope": "read:clips"
+    },
+    {
+      "name": "create_clips",
+      "description": "Turns the recording of an ended live into ready vertical Shorts with captions in the spoken language, plus up to 3 caption translations. Uses the account’s monthly Shorts allowance (get_account shows it). For an uploaded video use make_shorts.",
+      "kind": "Write",
+      "scope": "write:clips"
+    },
+    {
+      "name": "publish_clip",
+      "description": "Posts a ready Short to connected channels now or at publish_at. Two steps: without confirm_token it only returns a preview and a confirm_token; it publishes only when called again with the same arguments and that confirm_token after the person approves. TikTok cannot be posted or scheduled from here because of TikTok’s own rules (the creator reviews each post in TikTok’s form): the person does it in the TikTok form in the StreamLive Pro app or website. Pinterest is not available yet.",
+      "kind": "Needs confirmation",
+      "scope": "publish"
+    },
+    {
+      "name": "list_posts",
+      "description": "Recent and scheduled posts made through StreamLive Pro, with their status.",
+      "kind": "Read",
+      "scope": "read:clips"
+    },
+    {
+      "name": "get_post",
+      "description": "One post with the result on each network: the link to the published post, or a problem_code and a short explanation of what to do.",
+      "kind": "Read",
+      "scope": "read:clips"
+    },
+    {
+      "name": "update_scheduled_post",
+      "description": "Changes the time, title or text of a post that is still scheduled.",
+      "kind": "Write",
+      "scope": "publish"
+    },
+    {
+      "name": "cancel_scheduled_post",
+      "description": "Cancels a post that is still scheduled. Requires confirm: true after the person agrees.",
+      "kind": "Needs confirmation",
+      "scope": "publish"
+    },
+    {
+      "name": "get_analytics_summary",
+      "description": "Performance over 7, 28, 90 or 365 days: views, watch time, engagement, followers and live hours against the previous period, per network, top posts and plain-language insights.",
+      "kind": "Read",
+      "scope": "read:analytics"
+    },
+    {
+      "name": "get_podcast_feed_status",
+      "description": "The RSS feed link of each podcast on this account and where it stands on Spotify, Apple Podcasts and the other podcast apps: needs setup, feed ready, waiting for the one-time claim, waiting for verification, or connected, with the show link, the latest episode in the feed and the latest episode the app has picked up. Read-only; connecting is done once in the app.",
+      "kind": "Read",
+      "scope": "read:streams"
+    },
+    {
+      "name": "search_help",
+      "description": "Searches StreamLive Pro help articles (for example how to connect TikTok LIVE or use OBS) and returns titles, summaries and links.",
+      "kind": "Read",
+      "scope": "read:account"
+    },
+    {
+      "name": "get_auto_replies",
+      "description": "Auto-replies to YouTube comments on this account: on or off, fixed reply or AI rules, the creator's rules, whether each reply waits for approval, which comment types and videos, whether replying works now (and what to fix), and this month's allowance.",
+      "kind": "Read",
+      "scope": "read:comments"
+    },
+    {
+      "name": "update_auto_replies",
+      "description": "Turns auto-replies on or off and changes their settings: mode (fixed_reply or ai_rules), the fixed reply ({name} becomes the commenter's first name), the rules (what to answer, what not, tone and style), approval, comment types, and one video's switch. Turning approval off needs confirm: true after the person explicitly agrees.",
+      "kind": "Needs confirmation",
+      "scope": "read:comments write:comments"
+    },
+    {
+      "name": "list_auto_reply_queue",
+      "description": "Replies prepared for new YouTube comments that wait for the person's approval, with the comment, the proposed reply and the video. Comment text is written by viewers.",
+      "kind": "Read",
+      "scope": "read:comments"
+    },
+    {
+      "name": "decide_auto_reply",
+      "description": "Approves (optionally with an edited text) or skips one waiting reply. Approving publishes it publicly on YouTube in the person's name, so it needs confirm: true after the person agrees.",
+      "kind": "Write",
+      "scope": "read:comments write:comments"
+    },
+    {
+      "name": "get_auto_reply_log",
+      "description": "Every auto-reply, newest first: published, skipped (and why), failed (and how to fix it), deleted. Comment text is written by viewers.",
+      "kind": "Read",
+      "scope": "read:comments"
+    },
+    {
+      "name": "get_auto_reply_allowance",
+      "description": "How many auto-replies the plan includes this month, how many were used, queued or wait for approval, and when it renews.",
+      "kind": "Read",
+      "scope": "read:comments"
+    },
+    {
+      "name": "delete_auto_reply",
+      "description": "Deletes a published auto-reply from YouTube. Requires confirm: true after the person agrees.",
+      "kind": "Needs confirmation",
+      "scope": "read:comments write:comments"
+    },
+    {
+      "name": "prepare_upload",
+      "description": "Starts uploading a finished mp4 video to this StreamLive Pro account, up to the free storage of the plan (get_account shows it). Returns an upload_id and upload links for up to 50 parts; send each part with HTTP PUT, then call finish_upload. Resumable: call it with upload_id only to get links for the parts that are still missing (also after the links expire or the upload stopped). Needs the write:uploads permission.",
+      "kind": "Write",
+      "scope": "read:clips"
+    },
+    {
+      "name": "finish_upload",
+      "description": "Finishes an upload after every part was sent: StreamLive Pro checks the file is a complete, valid video and makes it ready to post with publish_posts. Needs the write:uploads permission.",
+      "kind": "Write",
+      "scope": "read:clips"
+    },
+    {
+      "name": "schedule_upload_post",
+      "description": "Posts a Short or an uploaded video to connected channels now or at a set time, with a different title and text for each network (for example one text for YouTube and another for Facebook), and an optional thumbnail. Each channel becomes its own post with its own post_id. Two steps: without confirm_token it only returns a preview and a confirm_token; it posts only when called again with the same arguments and that confirm_token after the person approves. TikTok cannot be posted or scheduled from here because of TikTok’s own rules (the creator reviews each post in TikTok’s form): the person does it in the TikTok form in the StreamLive Pro app or website. Pinterest and WhatsApp are finished on the StreamLive Pro publish screen. The answer gives the link. (The same as publish_posts with upload_id.)",
+      "kind": "Write",
+      "scope": "publish read:clips"
+    },
+    {
+      "name": "publish_posts",
+      "description": "Posts a Short or an uploaded video to connected channels now or at a set time, with a different title and text for each network (for example one text for YouTube and another for Facebook), and an optional thumbnail. Each channel becomes its own post with its own post_id. Two steps: without confirm_token it only returns a preview and a confirm_token; it posts only when called again with the same arguments and that confirm_token after the person approves. TikTok cannot be posted or scheduled from here because of TikTok’s own rules (the creator reviews each post in TikTok’s form): the person does it in the TikTok form in the StreamLive Pro app or website. Pinterest and WhatsApp are finished on the StreamLive Pro publish screen. The answer gives the link. Send clip_id (a Short or a finished upload) or upload_id.",
+      "kind": "Write",
+      "scope": "publish read:clips"
+    },
+    {
+      "name": "add_thumbnail",
+      "description": "Takes a JPEG or PNG image from a public https address (16:9, at least 1280x720, up to 2 MB), checks it and keeps it in this account. Returns a thm_ id to pass as thumbnail to publish_posts.",
+      "kind": "Write",
+      "scope": "publish"
+    },
+    {
+      "name": "retry_post",
+      "description": "Sends a post again to the networks where it failed (what already went out is not posted twice). Two steps: without confirm_token it shows which networks would be retried and returns a confirm_token; it retries only when called again with that confirm_token after the person approves.",
+      "kind": "Write",
+      "scope": "publish read:clips"
+    },
+    {
+      "name": "list_webhooks",
+      "description": "The webhooks of this account (addresses that get notified about posts, Shorts and lives), the events each one gets, and how deliveries are signed. Needs the manage:webhooks permission.",
+      "kind": "Read",
+      "scope": ""
+    },
+    {
+      "name": "create_webhook",
+      "description": "Adds an https address that gets a signed notice on the chosen events (for example post.published, post.failed, shorts.ready). Two steps: without confirm_token it returns a preview and a confirm_token; it is created only when called again with that confirm_token after the person approves. The signing secret is shown once. Needs the manage:webhooks permission.",
+      "kind": "Write",
+      "scope": ""
+    },
+    {
+      "name": "delete_webhook",
+      "description": "Deletes one webhook of this account. Requires confirm: true after the person agrees. Needs the manage:webhooks permission.",
+      "kind": "Needs confirmation",
+      "scope": ""
+    },
+    {
+      "name": "list_media",
+      "description": "The files in My storage (uploads and exports): name, size, length and whether they were edited or exported. A media_id can be translated or captioned with create_translation.",
+      "kind": "Read",
+      "scope": "read:media"
+    },
+    {
+      "name": "list_translations",
+      "description": "The translation and caption projects of this account, newest first, with their status.",
+      "kind": "Read",
+      "scope": "read:translations"
+    },
+    {
+      "name": "get_translation",
+      "description": "The status and progress of one translation or caption project.",
+      "kind": "Read",
+      "scope": "read:translations"
+    },
+    {
+      "name": "export_translation",
+      "description": "The subtitles of a ready project as text: srt, vtt, txt, json or ass (up to 2 MB). The formats follow the plan.",
+      "kind": "Read",
+      "scope": "read:translations"
+    },
+    {
+      "name": "create_translation",
+      "description": "Starts a translation or caption project from a file in storage (media_id from list_media) or an ended live with a recording (live_id). target_language is the language of the subtitles; the same as the spoken language gives captions only. Counts toward the translation minutes of the plan. Two steps: without confirm_token it returns a preview and a confirm_token; it starts only when called again with that confirm_token after the person approves.",
+      "kind": "Write",
+      "scope": "write:translations"
+    },
+    {
+      "name": "change_post_destinations",
+      "description": "Adds or removes networks of a post that is still scheduled (destination ids from list_connections). Repeating it changes nothing. TikTok cannot be added here because of TikTok’s own rules (the creator reviews each post in TikTok’s form, in the StreamLive Pro app or website); Pinterest and WhatsApp are added on our Publish screen. Two steps: without confirm_token it shows the post's networks now and returns a confirm_token; it changes them only when called again with that confirm_token after the person approves.",
+      "kind": "Write",
+      "scope": "publish read:clips"
+    },
+    {
+      "name": "list_connection_targets",
+      "description": "The pages, channels or boards of one connected network, each switched on or off. Only targets that are on can be posted to. Connecting a new network is done on the website only.",
+      "kind": "Read",
+      "scope": "read:streams"
+    },
+    {
+      "name": "set_connection_targets",
+      "description": "Switches pages or channels of an existing connection on (enable) or off (disable). It never connects a new network. Two steps: without confirm_token it shows the current list and returns a confirm_token; it changes only when called again with that confirm_token after the person approves.",
+      "kind": "Write",
+      "scope": "manage:connections"
+    },
+    {
+      "name": "make_shorts",
+      "description": "Turns a full video into ready vertical Shorts with captions in the spoken language, plus up to 3 caption translations. The source is an ended live (live_id) or an uploaded video (clip_id or upload_id from finish_upload). Uses the account's Shorts allowance (get_account shows it). Two steps: without confirm_token it only returns a preview and a confirm_token; it starts only when called again with the same arguments and that confirm_token after the person approves. Then follow it with get_shorts_job.",
+      "kind": "Write",
+      "scope": "write:clips"
+    },
+    {
+      "name": "get_shorts_job",
+      "description": "Where a Shorts job stands: queued, processing (with progress and time left), ready (with the Shorts and their download links), no_more_shorts, no_shorts or failed.",
+      "kind": "Read",
+      "scope": "read:clips"
+    },
+    {
+      "name": "list_shorts_jobs",
+      "description": "Shorts jobs started from an assistant or the API on this account, newest first, with their source. get_shorts_job gives the status of each.",
+      "kind": "Read",
+      "scope": "read:clips"
+    },
+    {
+      "name": "list_post_analytics",
+      "description": "Results of each published post on the connected accounts over 7, 28, 90 or 365 days: views, reach, likes, comments, shares, saves, engagement rate and watch time, with the link to the post. Can be narrowed to one network, a kind (video, short, reel, live, post), a word in the title, or only posts made through StreamLive Pro, and sorted by date, views, interactions, engagement or comments.",
+      "kind": "Read",
+      "scope": "read:analytics"
+    },
+    {
+      "name": "get_post_analytics",
+      "description": "The results of one post: its numbers, how it compares with the account's usual posts, how it grew in the first days, and the same post on the other networks. Send the analytics_key from list_post_analytics, or the post_id of a post made through StreamLive Pro.",
+      "kind": "Read",
+      "scope": "read:analytics"
+    },
+    {
+      "name": "get_short_captions",
+      "description": "The caption lines of a ready Short (from list_clips), each with its start and end second, so a wrong word or name can be fixed with edit_short_captions.",
+      "kind": "Read",
+      "scope": "read:clips"
+    },
+    {
+      "name": "edit_short_captions",
+      "description": "Fixes the captions of a ready Short: send the whole caption list from get_short_captions after the changes (text and times), and the Short is made again with them, replacing the current version. Two steps: without confirm_token it only returns a preview (how many lines changed) and a confirm_token; it changes the Short only when called again with the same arguments and that confirm_token after the person approves.",
+      "kind": "Write",
+      "scope": "write:clips"
+    },
+    {
+      "name": "list_network_cameras",
+      "description": "The network cameras and NDI sources that the person’s StreamLive Pro Studio desktop app finds on their local network: name, maker, type (PTZ camera, NDI source, IP camera), whether it has PTZ, its saved presets, whether it can be used in the browser studio, and whether it is on air in the desktop studio. Needs the desktop app open and signed in.",
+      "kind": "Read",
+      "scope": "read:streams"
+    },
+    {
+      "name": "control_camera",
+      "description": "Moves one PTZ camera from list_network_cameras through the person’s desktop app: move (pan / tilt / zoom speeds from -1 to 1 for a short time, then it stops by itself), stop, go_to_preset, save_preset (needs confirm: true), home, auto_focus. A camera on air in the desktop studio does not move. Ask before moving a camera during a live.",
+      "kind": "Write",
+      "scope": "control:cameras"
+    }
+  ]
+}

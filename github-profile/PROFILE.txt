@@ -1,0 +1,22 @@
+How to use: create the public repo streamlivepro/streamlivepro and put github-profile/README.md in it as README.md
+(GitHub shows it on the profile page). The fields below go in GitHub > Settings > Public profile.
+
+Name: StreamLive Pro
+Bio (max 160): One account for 80+ platforms: Shorts with captions, posting and scheduling, multistreaming. MCP server + REST API. Free forever plan, no card.
+Website: https://streamlivepro.io
+Location: Israel
+Topics for the profile repo streamlivepro/streamlivepro (10-20):
+streamlivepro
+mcp
+mcp-server
+openapi
+rest-api
+ai-agents
+social-media
+social-media-scheduler
+shorts
+video-captions
+multistreaming
+live-streaming
+video-api
+content-creators

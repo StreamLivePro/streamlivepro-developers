@@ -1,0 +1,12 @@
+{
+  "name": "streamlivepro",
+  "version": "0.1.0",
+  "description": "StreamLive Pro: Shorts with captions, posting and scheduling to many networks, and one live on many platforms, through the StreamLive Pro MCP server.",
+  "author": { "name": "StreamLive Pro", "url": "https://streamlivepro.io" },
+  "homepage": "https://streamlivepro.io/developers/mcp?lang=en",
+  "repository": "https://github.com/streamlivepro/streamlivepro-developers",
+  "license": "MIT",
+  "keywords": ["mcp", "shorts", "social-media", "scheduling", "multistreaming"],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}
